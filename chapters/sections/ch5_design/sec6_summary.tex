@@ -1,0 +1,11 @@
+\section{Design Summary}
+
+The PalmPay system is designed using a modular and layered architecture that separates the user interface, backend services, biometric processing, and data management into independent components. This separation of concerns ensures that each part of the system can be developed, tested, and maintained without affecting other components.
+
+The frontend layer, implemented using Electron and React, provides a user-friendly interface for interaction, while the FastAPI-based backend handles request processing, authentication, and coordination of system operations. The biometric processing layer, built using MediaPipe and convolutional neural networks, serves as the core of the system by enabling accurate palmprint recognition. The database layer, powered by MongoDB, ensures efficient storage and retrieval of user data, biometric templates, and transaction records.
+
+The system design emphasizes scalability and flexibility. The use of RESTful APIs allows seamless communication between frontend and backend components, making the system adaptable to future extensions such as mobile or web-based clients. The deployment architecture, utilizing AWS for backend hosting and MongoDB Atlas for cloud storage, supports scalability and availability in real-world environments.
+
+Additionally, the modular design allows for easy integration of advanced features such as improved biometric models, enhanced security mechanisms, and optimized transaction handling. The use of containerization tools during development ensures consistency across environments, while cloud deployment enables efficient resource utilization.
+
+Overall, the design of PalmPay provides a strong foundation for a secure, scalable, and maintainable biometric payment system, capable of supporting real-time authentication and transaction processing in controlled environments.

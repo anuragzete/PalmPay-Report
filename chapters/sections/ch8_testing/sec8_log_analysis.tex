@@ -1,0 +1,61 @@
+\section{Log Analysis and Monitoring}
+
+Log analysis was performed to evaluate system behavior during authentication and transaction processing. The PalmPay system maintains structured logs for biometric verification, user activity, and transaction events, which are essential for auditing and debugging.
+
+\subsection*{Verification Logs}
+Biometric authentication logs include details such as timestamp, user identity, similarity scores, and statistical parameters like average Z-score. These logs help in understanding the decision-making process of the hybrid matching algorithm.
+
+\subsection*{Transaction Logs}
+Transaction-related logs capture information about payment attempts, including transaction amount, authentication status, and security checks (PIN/OTP). This ensures traceability of financial operations within the system.
+
+\subsection*{Error and Event Monitoring}
+System logs also record errors, failed authentication attempts, and abnormal conditions. This enables quick identification of issues and supports system reliability and maintenance.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{media/ch8/img_1.jpeg}
+    \caption{Security Audit Logs Showing Authentication Scores and Transaction Details}
+\end{screen}
+
+\subsection*{Log Analysis Summary}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{Log Analysis Summary of Authentication and Transaction Monitoring}
+\label{tab:log_analysis}
+
+\begin{tabular}{|p{5cm}|p{4cm}|p{3cm}|}
+\hline
+\textbf{Log Parameter} & \textbf{Observation} & \textbf{Status} \\
+\hline
+
+Cosine Similarity Score &
+Within expected threshold &
+Valid \\
+\hline
+
+Z-score Analysis &
+Outliers detected correctly &
+Valid \\
+\hline
+
+Authentication Status &
+Accurate (Verified/Rejected) &
+Valid \\
+\hline
+
+Transaction Records &
+Logged successfully &
+Valid \\
+\hline
+
+Error Logging &
+Proper error capture &
+Valid \\
+\hline
+
+\end{tabular}
+\end{table}
+
+Log analysis confirms that the system maintains comprehensive records of operations, enabling effective monitoring, auditing, and debugging of the PalmPay platform.

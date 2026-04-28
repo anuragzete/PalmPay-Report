@@ -1,0 +1,42 @@
+\subsection{Hybrid Biometric Matching Algorithm}
+
+The following snippet demonstrates hybrid verification using geometric and CNN-based features with score-level fusion.
+
+\begin{lstlisting}[language=Python, caption=Hybrid Biometric Matching (biometric/matcher.py)]
+new_vec = np.array(new_geo).reshape(1, -1)
+stored_vecs = np.array(stored_geo)
+
+# Geometric Similarity
+geo_similarities = cosine_similarity(new_vec, stored_vecs)[0]
+geo_top = sorted(geo_similarities, reverse=True)[:3]
+
+centroid = np.mean(stored_vecs, axis=0).reshape(1, -1)
+geo_centroid = cosine_similarity(new_vec, centroid)[0][0]
+
+# Variance Check (Z-score)
+user_mean = np.mean(stored_vecs, axis=0)
+user_std = np.std(stored_vecs, axis=0)
+user_std = np.where(user_std < 0.01, 0.01, user_std)
+
+z_scores = np.abs((new_geo - user_mean) / user_std)
+avg_z = np.mean(z_scores)
+
+# CNN Matching
+cnn_score = 0.0
+if new_cnn and stored_cnn:
+    cnn_vec = np.array(new_cnn).reshape(1, -1)
+    stored_cnn_vecs = np.array(stored_cnn)
+    cnn_score = float(np.max(cosine_similarity(cnn_vec, stored_cnn_vecs)[0]))
+
+# Score Fusion
+final_score = (0.7 * geo_centroid) + (0.3 * cnn_score)
+
+# Decision Logic
+geo_pass = (sum(1 for s in geo_top if s >= 0.94) >= 2) and (geo_centroid >= 0.95) and (avg_z < 2.5)
+is_verified = geo_pass and (final_score > 0.93)
+
+result = {
+    "status": "VERIFIED" if is_verified else "REJECTED",
+    "confidence_score": final_score
+}
+\end{lstlisting}

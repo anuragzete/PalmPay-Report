@@ -1,0 +1,21 @@
+\subsection{Frontend Implementation}
+
+The frontend of the PalmPay system is implemented as a desktop application using Electron and React. Electron provides a native runtime environment, while React is used to build a dynamic, component-based user interface. This combination enables cross-platform compatibility along with a responsive and interactive user experience.
+
+The frontend is structured into modular components, each responsible for a specific functionality within the system. The primary modules include user registration, authentication, palmprint capture, transaction interface, and administrative dashboard. This modular design improves maintainability and allows independent development and testing of each component.
+
+The user registration module enables new users to create an account by providing essential details such as name, email, password, and security PIN. Upon successful registration, the user proceeds to the biometric enrollment phase, where palmprint data is captured for future authentication.
+
+The palmprint capture module integrates with the system camera to acquire real-time input. It provides continuous feedback to assist the user in positioning their hand correctly. Multiple frames are captured to improve consistency and ensure reliable biometric feature extraction.
+
+The authentication module allows users to log in using credentials and subsequently verify their identity using palmprint recognition. This two-step approach enhances security by combining knowledge-based and biometric authentication mechanisms.
+
+The transaction interface enables authenticated users to initiate and confirm payment operations. The frontend collects transaction details and forwards them securely to the backend for processing and validation.
+
+An administrative dashboard is also implemented to provide system-level monitoring and management capabilities. It allows viewing of registered users, transaction history, and system activity, enabling better control and oversight.
+
+Communication between the frontend and backend is handled through RESTful API calls over HTTPS. A centralized API service layer manages request handling, token attachment, and response processing. JWT tokens are included in request headers to access protected endpoints, ensuring secure interaction with backend services.
+
+State management within the application is handled using the React Context API, enabling consistent data flow and efficient handling of user sessions and application state across different components.
+
+Overall, the frontend implementation focuses on modularity, secure communication, and seamless integration with backend and biometric services, forming the user-facing layer of the PalmPay system.

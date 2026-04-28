@@ -1,0 +1,15 @@
+\section{System Overview (Working Demonstration)}
+
+The PalmPay system was successfully implemented as a complete end-to-end biometric payment solution. The system integrates a desktop-based frontend (Electron + React), a FastAPI backend, and a biometric verification pipeline using MediaPipe and a MobileNet-based convolutional neural network. All modules were tested together to ensure seamless interaction between user interface, backend services, and biometric processing.
+
+The backend services expose multiple RESTful API endpoints that handle user registration, authentication, biometric enrollment, verification, and transaction processing. These endpoints were tested using FastAPI’s interactive documentation interface, which provides real-time validation of request and response structures.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{media/ch9/fig_1_fastapi_docs.png}
+    \caption{FastAPI Interactive API Documentation of PalmPay}
+\end{screen}
+
+The API interface confirms that all major modules—authentication, biometric processing, and payment services—are properly deployed and accessible. Each endpoint can be tested independently, ensuring that the system components function correctly both in isolation and as part of the integrated system.
+
+Overall, the system demonstrates successful deployment and operational readiness, with all core functionalities working as expected.

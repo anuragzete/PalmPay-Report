@@ -1,0 +1,55 @@
+\section{Software Requirements}
+
+This section specifies the software stack, frameworks, and tools required for the development, deployment, and operation of the PalmPay system.
+
+\subsection{Operating System}
+\begin{itemize}
+\item \textbf{Development Environment:} Windows (initial development) and Linux-based systems (Arch/Ubuntu) for testing and deployment.
+\item \textbf{Compatibility:} Cross-platform support for development; backend services deployed on Linux servers.
+\end{itemize}
+
+\subsection{Frontend Requirements}
+\begin{itemize}
+\item \textbf{Framework:} React.js (for UI) packaged using Electron for desktop application.
+\item \textbf{Build Tool:} Vite.
+\item \textbf{Communication:} FastAPI-based API integration over HTTPS using Axios.
+\end{itemize}
+
+\subsection{Backend Requirements}
+\begin{itemize}
+\item \textbf{Framework:} FastAPI.
+\item \textbf{Language:} Python 3.11.
+\item \textbf{Communication:} JSON-based API communication over HTTPS.
+\item \textbf{Authentication:} Token-based authentication (JWT).
+\end{itemize}
+
+\subsection{Biometric and AI Module}
+\begin{itemize}
+\item \textbf{Hand Detection:} MediaPipe for real-time hand landmark detection.
+\item \textbf{Model:} MobileNet-based convolutional neural network for palmprint feature extraction.
+\item \textbf{Image Processing:} OpenCV, NumPy.
+\item \textbf{Matching Technique:} Similarity-based matching (cosine similarity).
+\end{itemize}
+
+\subsection{Database and Storage}
+\begin{itemize}
+\item \textbf{Development Database:} MongoDB running in Podman containers.
+\item \textbf{Production Database:} MongoDB Atlas (cloud-hosted NoSQL database).
+\item \textbf{Data Storage:} User data, biometric templates, and transaction records.
+\end{itemize}
+
+\subsection{Deployment and Containerization}
+\begin{itemize}
+\item \textbf{Cloud Platform:} AWS (for backend deployment).
+\item \textbf{Containerization:} Podman and Podman Compose (Docker-compatible).
+\item \textbf{Environment Management:} Nix for reproducible development environments.
+\end{itemize}
+
+\subsection{Development Tools and Utilities}
+\begin{itemize}
+\item \textbf{Version Control:} Git and GitHub.
+\item \textbf{Package Managers:} pip (Python), npm (Node.js).
+\item \textbf{Database Tools:} MongoDB Compass, MongoDB CLI tools.
+\item \textbf{API Testing:} Postman and HopScotch.
+\item \textbf{IDE/Editor:} VS Code and Jetbrains PyCharm.
+\end{itemize}

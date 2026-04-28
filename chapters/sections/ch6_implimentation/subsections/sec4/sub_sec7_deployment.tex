@@ -1,0 +1,17 @@
+\subsection{Deployment Implementation}
+
+The deployment of the PalmPay system follows a client–server architecture, ensuring accessibility, scalability, and reliable operation in real-world environments. The system is divided into a frontend client application and a remotely hosted backend service.
+
+The frontend is packaged as a desktop application using Electron. This allows the application to run independently on user systems without requiring a web browser. The build process bundles the React application along with all required dependencies, producing a self-contained executable suitable for distribution across different platforms.
+
+The backend is deployed on a cloud-based server hosted on Amazon Web Services (AWS). The FastAPI application runs as a web service using an ASGI server, handling incoming API requests, coordinating biometric verification, and managing transaction processing. The deployment process involves configuring the server environment, installing dependencies, and ensuring proper runtime configuration.
+
+MongoDB Atlas is used as the cloud-based database service. It provides a managed and scalable environment for storing user data, biometric templates, and transaction records. The backend connects to MongoDB Atlas using secure connection strings managed through environment variables.
+
+During development, local environments are used for testing system components. MongoDB instances are run locally using containerized setups, enabling isolated and reproducible development environments. This setup ensures consistency between development and production configurations.
+
+Communication between the frontend and backend is conducted over HTTPS, ensuring secure data transmission. Environment variables are used to manage sensitive information such as database credentials, API endpoints, and secret keys, preventing exposure within the codebase.
+
+The deployment architecture supports scalability by allowing backend services and database resources to be extended as system usage increases. This ensures that the system can handle a growing number of users and transactions without significant performance degradation.
+
+Overall, the deployment implementation bridges the gap between development and real-world usage, ensuring that the PalmPay system operates securely, efficiently, and reliably in a production environment.

@@ -1,0 +1,15 @@
+\section{API Testing and Validation}
+
+All backend functionalities of the PalmPay system were tested using FastAPI’s interactive Swagger UI, which allows real-time execution and validation of API endpoints. This interface enables structured testing of request parameters, authentication headers, and response outputs.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{media/ch9/fig_1_fastapi_docs.png}
+    \caption{API Endpoint Testing using Swagger UI}
+\end{screen}
+
+Endpoints related to user registration, login, biometric enrollment, verification, and transaction processing were individually tested. Each endpoint correctly validated input data, enforced authentication using JWT tokens, and returned structured JSON responses.
+
+Error handling was also verified by testing invalid inputs, missing authentication tokens, and incorrect biometric data. The system responded with appropriate error messages and HTTP status codes, confirming robustness and reliability of the backend services.
+
+Overall, API testing confirms that all system components communicate correctly and perform as expected under both normal and edge-case scenarios.

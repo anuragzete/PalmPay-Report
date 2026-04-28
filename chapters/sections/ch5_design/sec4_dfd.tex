@@ -1,0 +1,37 @@
+\section{Data Flow Diagrams}
+
+Data Flow Diagrams (DFDs) are used to represent the flow of data within the PalmPay system. They illustrate how data moves between different components, processes, and data stores, providing a clear understanding of system functionality from a data-centric perspective.
+
+\subsection{Level 0 DFD}
+
+The Level 0 Data Flow Diagram represents PalmPay as a single high-level process interacting with external entities. The primary external entity is the user, who interacts with the system through the client application.
+
+At this level, the system performs three major operations: capturing biometric data, processing authentication requests, and handling transaction responses. The data flows include user input (palm image and credentials), authentication requests, verification results, and transaction confirmations.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/ch4/fig_4_6_dfd_level_0}
+    \caption{Level 0 Data Flow Diagram of PalmPay}
+\end{figure}
+
+\subsection{Level 1 DFD}
+
+The Level 1 Data Flow Diagram provides a more detailed view by decomposing the PalmPay system into multiple interconnected processes. These processes represent the core functionalities of the system.
+
+The system is divided into the following major processes:
+
+\begin{itemize}
+\item \textbf{User Registration:} Captures and stores user information and credentials.
+\item \textbf{Biometric Enrollment:} Processes palm images and stores biometric templates.
+\item \textbf{Biometric Authentication:} Verifies the user by comparing live palm data with stored templates.
+\item \textbf{Transaction Processing:} Handles transaction requests and generates responses.
+\item \textbf{Data Storage:} Maintains user records, biometric templates, and transaction history.
+\end{itemize}
+
+Data flows between these processes include user input data, biometric features, authentication results, and transaction details. The interaction between processes and data stores ensures smooth execution of the system’s operations.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/ch4/fig_4_7_dfd_level_1.png}
+    \caption{Level 1 Data Flow Diagram of PalmPay}
+\end{figure}

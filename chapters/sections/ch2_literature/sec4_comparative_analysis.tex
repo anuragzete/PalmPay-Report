@@ -1,0 +1,50 @@
+\section{Comparative Analysis}
+
+The reviewed research papers present different approaches to palmprint recognition, focusing on improving accuracy, robustness, and security. However, each method varies in terms of computational complexity, deployment feasibility, and suitability for real-world payment systems. A comparative analysis of the selected studies is presented in Table~\ref{tab:comparison}.
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{Comparative Analysis of Palmprint Recognition Techniques}
+\label{tab:comparison}
+
+\begin{tabular}{|p{3cm}|p{3cm}|p{2.5cm}|p{2.5cm}|p{3cm}|}
+\hline
+\textbf{Paper} & \textbf{Technique Used} & \textbf{Performance} & \textbf{Strength} & \textbf{Limitation} \\
+\hline
+
+Deep CNN-based Approach \cite{zhou2022} &
+Deep CNN + Triplet Loss &
+High accuracy under unconstrained conditions &
+Strong generalization and robust feature learning &
+High computational cost, not optimized for real-time systems \\
+\hline
+
+Grosz et al. (2024) \cite{grosz2024} &
+CNN + Vision Transformer (Hybrid) &
+98.06\% TAR @ 0.01\% FAR &
+High accuracy with low latency, compact templates &
+No security layer or payment system integration \\
+\hline
+
+Palmprint + Vein Fusion \cite{chen2019} &
+Palmprint + Palm Vein Fusion &
+Very low EER (near zero) &
+Extremely high accuracy and anti-spoofing capability &
+Requires specialized hardware, high system complexity \\
+\hline
+
+Cancelable Biometrics \cite{sumalatha2025} &
+Deep CNN + Cancelable Template &
+Comparable to state-of-the-art accuracy &
+Strong privacy protection and template security &
+Increased computational overhead, limited real-time focus \\
+\hline
+
+\end{tabular}
+\end{table}
+
+\textbf{Analysis:}  
+From Table~\ref{tab:comparison}, it is evident that each approach addresses specific aspects of biometric authentication. Deep learning-based methods \cite{zhou2022} provide strong generalization but suffer from high computational requirements. The hybrid CNN–Transformer model proposed by Grosz et al. \cite{grosz2024} achieves an optimal balance between accuracy and speed, making it suitable for real-time applications. Multimodal approaches \cite{chen2019} enhance security and accuracy through feature fusion but introduce hardware complexity. Privacy-preserving techniques using cancelable biometrics \cite{sumalatha2025} address data security concerns but add computational overhead.
+
+Overall, no single approach simultaneously satisfies all critical requirements of a practical payment system, such as real-time performance, security, scalability, and ease of deployment. This highlights the necessity of integrating multiple strengths—efficient feature extraction, security mechanisms, and system scalability—into a unified framework like PalmPay.

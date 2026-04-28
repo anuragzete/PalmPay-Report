@@ -1,0 +1,44 @@
+\section{Testing Environment}
+
+The testing of the PalmPay system was carried out in a controlled development environment that closely simulates real-world deployment conditions. Both hardware and software configurations were selected to ensure compatibility, reproducibility, and accurate evaluation of system performance.
+
+\subsection*{Hardware Environment}
+\begin{itemize}
+    \item Processor: Standard multi-core CPU (development machine)
+    \item Memory: 8 GB RAM (minimum)
+    \item Camera: Integrated webcam for palm image capture
+    \item Storage: SSD-based system for faster data access
+\end{itemize}
+
+\subsection*{Software Environment}
+\begin{itemize}
+    \item Operating Systems: Windows (primary), Linux Arch (testing and optimization)
+    \item Backend Framework: FastAPI (Python)
+    \item Frontend Framework: Electron + React
+    \item Database: MongoDB (Local via container and MongoDB Atlas for cloud)
+    \item Libraries: MediaPipe, PyTorch (MobileNetV2), NumPy, OpenCV
+    \item API Testing Tools: FastAPI Swagger UI, Python request scripts
+\end{itemize}
+
+\subsection*{Development and Testing Tools}
+\begin{itemize}
+    \item VS Code for development and debugging
+    \item Postman / Swagger UI for API validation
+    \item Custom Python scripts for automated testing
+    \item MongoDB Compass for database inspection
+\end{itemize}
+
+\subsection*{Network Configuration}
+\begin{itemize}
+    \item Backend hosted locally on \texttt{http://127.0.0.1:8000}
+    \item Secure communication via HTTPS (in production setup)
+    \item API communication using RESTful architecture
+\end{itemize}
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{media/ch8/img_1.jpeg}
+    \caption{Backend Server Execution and Runtime Logs during Testing}
+\end{screen}
+
+The testing environment ensures that all components—from biometric processing to API communication—are evaluated under consistent and realistic conditions, enabling reliable validation of system behavior.

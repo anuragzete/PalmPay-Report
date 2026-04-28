@@ -1,0 +1,66 @@
+\section{Review of Research Papers}
+
+Recent advancements in biometric authentication and deep learning have significantly improved the performance, reliability, and scalability of palmprint recognition systems. This section presents an in-depth analysis of key research contributions that form the foundation for the proposed PalmPay system.
+
+\textbf{1. Liu and Kumar (2018) – Deep Learning based Contactless Palmprint Recognition:}  
+Liu and Kumar proposed one of the earliest deep learning frameworks for contactless palmprint recognition in unconstrained environments \cite{zhou2022}. Their approach combines region-of-interest (ROI) extraction with a fully convolutional neural network (FCN) trained using a triplet loss function. The ROI extraction module isolates the palm region from raw images, ensuring consistent input regardless of hand positioning or background noise.
+
+The use of triplet loss enables the model to learn discriminative embeddings by minimizing intra-class variation while maximizing inter-class separation. This allows the system to generalize effectively across different lighting conditions, rotations, and hand poses. Experimental results demonstrated that the deep learning model significantly outperformed traditional handcrafted feature-based methods.
+
+\textbf{Strengths:}
+\begin{itemize}
+\item Robust performance under unconstrained and real-world conditions
+\item Effective feature representation using deep embeddings
+\item Strong generalization across datasets
+\end{itemize}
+
+\textbf{Limitation:}  
+The model is computationally expensive and requires significant training resources. Additionally, it does not address real-time constraints or integration with transaction-based systems.
+
+\textbf{2. Grosz et al. (2024) – Palm-ID: Hybrid CNN and Vision Transformer Architecture:}  
+Grosz et al. introduced Palm-ID, a hybrid deep learning system combining convolutional neural networks (CNN) and Vision Transformers (ViT) for contactless palmprint recognition \cite{grosz2024}. The CNN component captures fine-grained local features such as ridges and wrinkles, while the Transformer captures global dependencies and structural patterns.
+
+The system includes a preprocessing pipeline for palm region detection and enhancement, followed by feature fusion and dimensionality reduction to generate compact templates. The model achieves a True Accept Rate of 98.06\% at a False Accept Rate of 0.01\%, with low latency suitable for real-time applications.
+
+\textbf{Strengths:}
+\begin{itemize}
+\item High accuracy with excellent speed-performance trade-off
+\item Compact template representation suitable for large-scale systems
+\item Strong cross-dataset generalization
+\end{itemize}
+
+\textbf{Limitation:}  
+The system focuses primarily on recognition accuracy and efficiency. It does not incorporate template security, liveness detection, or integration with financial systems.
+
+\textbf{3. Wu et al. (2024) – Multimodal Palmprint and Palm Vein Fusion:}  
+Wu et al. proposed a multimodal biometric system that combines palmprint with palm vein features to improve recognition accuracy and security \cite{chen2019}. A weighted fusion mechanism is applied to combine matching scores from both modalities.
+
+The system achieves extremely low Equal Error Rates (EER), demonstrating superior resistance to spoofing attacks and environmental variations.
+
+\textbf{Strengths:}
+\begin{itemize}
+\item Extremely high accuracy and near-zero error rates
+\item Strong resistance to spoofing due to multimodal verification
+\item Improved robustness under varying environmental conditions
+\end{itemize}
+
+\textbf{Limitation:}  
+The requirement of dual biometric acquisition increases hardware complexity and cost, limiting practicality for real-time payment systems.
+
+\textbf{4. Khan et al. (2024) – Deep Secure PalmNet for Cancelable Biometrics:}  
+Khan et al. introduced a privacy-preserving palmprint recognition system using deep learning with cancelable biometric templates \cite{sumalatha2025}. The approach ensures that biometric data is irreversible and revocable, addressing key privacy concerns.
+
+\textbf{Strengths:}
+\begin{itemize}
+\item Strong privacy protection through cancelable templates
+\item Maintains high recognition accuracy
+\item Meets biometric security requirements
+\end{itemize}
+
+\textbf{Limitation:}  
+Additional security layers introduce computational overhead and increase system complexity, affecting real-time deployment.
+
+\textbf{Summary:}  
+The reviewed research highlights that deep learning-based palmprint recognition systems have achieved significant improvements in accuracy, robustness, and scalability. Hybrid CNN–Transformer models provide powerful feature extraction capabilities, while multimodal systems enhance security against spoofing. Additionally, template protection techniques address critical privacy concerns in biometric systems.
+
+However, a major gap exists in the integration of these technologies into real-world financial systems. Most research focuses on recognition performance without addressing transaction workflows, regulatory compliance, device independence, and real-time constraints. These limitations emphasize the need for a unified system like PalmPay.

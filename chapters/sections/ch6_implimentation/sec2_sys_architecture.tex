@@ -1,0 +1,34 @@
+\section{System Architecture}
+
+The PalmPay system follows a multi-layered architecture that separates user interaction, application logic, and biometric processing into distinct components. This design ensures scalability, modularity, and efficient communication between system elements.
+
+The architecture is composed of three primary layers:
+
+\textbf{1. Presentation Layer (Frontend):}  
+The frontend is implemented using Electron and React, providing a desktop-based interface for users. It handles user interactions such as registration, login, palmprint capture, and transaction initiation. The frontend communicates with the backend through secure RESTful API calls over HTTPS.
+
+\textbf{2. Application Layer (Backend):}  
+The backend is developed using FastAPI and serves as the core processing unit of the system. It manages request handling, authentication, business logic, and coordination with the biometric processing module. The backend validates incoming requests, processes them through appropriate service layers, and returns structured responses to the frontend.
+
+\textbf{3. Data and Biometric Layer:}  
+This layer consists of the database and the biometric processing pipeline. MongoDB is used for storing user data, biometric templates, and transaction records. The biometric subsystem processes palm images using MediaPipe for hand detection and region-of-interest extraction, followed by feature extraction using a MobileNet-based convolutional neural network.
+
+\textbf{System Workflow:}  
+The interaction between components follows a structured flow:
+\begin{enumerate}
+    \item The user interacts with the frontend to perform actions such as registration or authentication.
+    \item The frontend sends an HTTPS request to the backend API.
+    \item The backend validates the request and performs authentication using JWT tokens.
+    \item For biometric operations, the backend forwards image data to the biometric processing module.
+    \item The biometric module extracts features and returns a similarity result.
+    \item Based on the result, the backend authorizes or rejects the request.
+    \item The response is sent back to the frontend and displayed to the user.
+\end{enumerate}
+
+\textbf{Communication Flow:}  
+All communication between the frontend and backend is conducted over HTTPS to ensure secure data transmission. JSON is used as the standard data exchange format. Authentication-protected endpoints require a valid JWT token, ensuring that only authorized users can access sensitive operations.
+
+\textbf{Deployment Perspective:}  
+In the deployed environment, the frontend runs as a desktop application on the client system, while the backend is hosted on a cloud server (AWS). MongoDB Atlas is used as the cloud-based database service. This distributed architecture enables remote access, scalability, and reliable system operation.
+
+Overall, the architecture ensures clear separation of concerns, secure communication, and efficient coordination between system components, forming the backbone of the PalmPay biometric payment system.

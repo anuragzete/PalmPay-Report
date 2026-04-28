@@ -1,0 +1,205 @@
+\documentclass[12pt,a4paper]{report}
+
+% -------------------- PACKAGE IMPORTS --------------------
+\usepackage{times}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{verbatim}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup[table]{position=bottom}
+\usetikzlibrary{calc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
+    citecolor=black,
+    pdfborder={0 0 0}
+}
+
+% -------------------- PAGE SETUP --------------------
+\geometry{
+    top=1in,
+    bottom=1in,
+    left=1in,
+    right=1in
+}
+
+\setstretch{1.5}
+
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{40pt}
+
+% Bold Font
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+
+% -------------------- HEADER / FOOTER --------------------
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[C]{PalmPay : Contactless Palmprint Recognition System for Secure Payments}
+
+\fancyfoot[L]{SITRC, Department of Computer Engineering 2025--26}
+
+\fancyfoot[R]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[C]{PalmPay : Contactless Palmprint Recognition System for Secure Payments}
+    \fancyfoot[L]{SITRC, Department of Computer Engineering 2025--26}
+    \fancyfoot[R]{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% -------------------- BORDER CONTROL --------------------
+\newif\ifshowborder
+\showbordertrue
+
+% -------------------- GLOBAL BORDER --------------------
+\AddToHook{shipout/background}{%
+    \ifshowborder
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=0.7pt]
+            ($(current page.north west)+(1.25cm,-1.1cm)$)
+            rectangle
+            ($(current page.south east)+(-1.25cm,1.3cm)$);
+    \end{tikzpicture}%
+    \fi
+}
+
+% -------------------- TITLE FORMATS --------------------
+\titleformat{name=\chapter,numberless}[display]
+    {\normalfont\bfseries\centering}
+    {}
+    {0pt}
+    {\LARGE}
+
+\titleformat{\chapter}[display]
+    {\normalfont\bfseries\centering}
+    {\LARGE \chaptername\ \thechapter}
+    {0pt}
+    {\LARGE}
+
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+
+% --------------------CODE BLOCKS -------------------------
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    breaklines=true,
+    frame=single,
+    tabsize=2,
+    showstringspaces=false
+}
+
+\lstdefinelanguage{JavaScript}{
+    keywords={const, let, var, function, return, if, else, for, while, break},
+    keywordstyle=\color{blue}\bfseries,
+    ndkeywords={class, export, boolean, throw, implements, import, this},
+    ndkeywordstyle=\color{purple}\bfseries,
+    identifierstyle=\color{black},
+    sensitive=false,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    commentstyle=\color{gray}\ttfamily,
+    stringstyle=\color{red}\ttfamily,
+    morestring=[b]',
+    morestring=[b]"
+}
+
+% -------------------FIGURES AND SCREENSHOTS ---------------
+\newfloat{screen}{htbp}{los}
+\floatname{screen}{Screenshot}
+
+% -------------------- BEGIN DOCUMENT --------------------
+\begin{document}
+
+% -------------------- FRONT PAGES (NO HEADER/FOOTER) --------------------
+\pagestyle{empty}
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\input{chapters/title}
+\input{chapters/certificate}
+\input{chapters/acknowledgement}
+
+% -------------------- ABSTRACT --------------------
+\clearpage
+\pagestyle{fancy}
+\input{chapters/abstract}
+
+% -------------------- TABLE OF CONTENTS --------------------
+\clearpage
+
+% ===== AUTO TOC (DEFAULT) =====
+\tableofcontents
+
+\clearpage
+
+% -------------------- LISTS --------------------
+
+\clearpage
+\phantomsection
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+
+\clearpage
+\phantomsection
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+
+\clearpage
+\input{chapters/loa}
+
+% -------------------- MAIN CONTENT --------------------
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_literature}
+\input{chapters/ch3_proposed_system}
+\input{chapters/ch4_srs}
+\input{chapters/ch5_design}
+\input{chapters/ch6_implimentation}
+\input{chapters/ch7_other_spec}
+\input{chapters/ch8_testing}
+\input{chapters/ch9_result}
+\input{chapters/ch10_conclusion}
+
+\input{chapters/papers}
+
+\input{chapters/refrences}
+\input{chapters/appendix}
+
+\input{chapters/student_details}
+
+\end{document}

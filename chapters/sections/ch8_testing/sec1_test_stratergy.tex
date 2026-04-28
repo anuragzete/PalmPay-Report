@@ -1,0 +1,16 @@
+\section{Testing Strategy}
+
+The testing of the PalmPay system was conducted using a structured approach to ensure correctness, reliability, and security of all system components. The strategy focuses on validating individual modules, their integration, and the complete system workflow under realistic conditions.
+
+The testing process is divided into three primary levels:
+
+\subsection*{Unit Testing}
+Unit testing focuses on validating individual components in isolation. Dedicated Python scripts were used to test core modules such as database operations, biometric processing, security utilities, and backend connectivity. These tests ensure that each module performs as expected independently before integration.
+
+\subsection*{Integration Testing}
+Integration testing evaluates the interaction between multiple components, including the frontend, backend, database, and biometric processing pipeline. API endpoints were tested using automated scripts and FastAPI’s interactive documentation interface to verify proper data flow, request handling, and response consistency.
+
+\subsection*{System Testing}
+System testing validates the complete PalmPay workflow, including user registration, biometric enrollment, authentication, and payment processing. This level ensures that all modules function cohesively as a unified system. Real-time execution logs and application outputs were analyzed to confirm correct system behavior under various scenarios.
+
+The testing approach combines automated scripts, API-level validation, and manual verification through the user interface. This ensures comprehensive coverage of both functional and non-functional requirements, including performance, security, and usability.

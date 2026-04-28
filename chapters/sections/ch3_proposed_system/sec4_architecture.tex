@@ -1,0 +1,17 @@
+\section{System Architecture}
+
+The PalmPay system follows a layered architecture that separates the user interface, backend processing, biometric computation, and data storage. This separation ensures modularity, scalability, and ease of maintenance.
+
+The frontend layer consists of the Electron-based desktop application that interacts with users and communicates with the backend using HTTPS-based APIs. The backend layer, implemented using FastAPI, acts as the central controller that manages requests, authentication, and system logic.
+
+The biometric processing layer performs palmprint recognition using MediaPipe and a MobileNet-based convolutional neural network. This layer is responsible for extracting and matching biometric features.
+
+The database layer, implemented using MongoDB, stores user data, biometric templates, and transaction records. It supports efficient data retrieval and secure storage.
+
+The overall architecture ensures secure communication, real-time processing, and seamless integration between components, making the system suitable for scalable deployment.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/ch3/fig_4_1_system_architecture.png}
+    \caption{Proposed System Architecture of PalmPay}
+\end{figure}

@@ -1,0 +1,249 @@
+\chapter*{Appendix}
+\addcontentsline{toc}{chapter}{Appendix}
+
+\section*{Appendix A: Project Directory Structure}
+
+The PalmPay system follows a modular full-stack architecture with a clear separation between frontend, backend, and supporting scripts. This structure improves maintainability, scalability, and ease of development.
+
+\textbf{Root Structure:}
+\begin{verbatim}
+PalmPay/
+
+|-- frontend/
+|   |-- src/
+|   |   |-- components/
+|   |   |-- pages/
+|   |   |-- services/
+|   |   |-- hooks/
+|   |   \-- main.jsx
+|   |-- public/
+|   |-- package.json
+|   \-- vite.config.js
+
+|-- backend/
+|   |-- app/
+|   |   |-- api/
+|   |   |   |-- auth.py
+|   |   |   |-- biometric.py
+|   |   |   |-- payment.py
+|   |   |   |-- dashboard.py
+|   |   |   \-- admin.py
+|   |   |-- core/
+|   |   |-- database/
+|   |   |-- models/
+|   |   |-- services/
+|   |   |-- utils/
+|   |   \-- main.py
+|   |-- requirements.txt
+|   \-- Dockerfile
+
+|-- scripts/
+|   \-- seed_admin.py
+
+\-- README.md
+\end{verbatim}
+
+This layered structure ensures that UI logic, API logic, and business logic remain independent and modular.
+
+\section*{Appendix B: Backend Architecture Breakdown}
+
+The backend is implemented using FastAPI and follows a structured, service-oriented design.
+
+\textbf{Key Layers:}
+\begin{itemize}
+\item \textbf{API Layer:} Handles incoming HTTP requests and routes them to appropriate services.
+\item \textbf{Service Layer:} Contains business logic such as authentication, biometric verification, and transaction handling.
+\item \textbf{Database Layer:} Manages interactions with MongoDB.
+\item \textbf{Utility Layer:} Provides helper functions for hashing, validation, and processing.
+\end{itemize}
+
+\textbf{Request Flow:}
+\begin{verbatim}
+Client → API Route → Validation → Service Layer → Database
+ → Response
+\end{verbatim}
+
+This structure ensures clean separation of concerns and easy debugging.
+
+\section*{Appendix C: API Endpoints}
+
+The system exposes REST-like APIs over HTTPS using FastAPI.
+
+\subsection*{Authentication Module}
+\begin{itemize}
+\item POST /auth/secure-register
+\item POST /auth/register
+\item POST /auth/login
+\end{itemize}
+
+\textbf{Functionality:}
+\begin{itemize}
+\item User registration with secure password hashing
+\item JWT-based login authentication
+\item Role assignment (user/admin)
+\end{itemize}
+
+\subsection*{Biometric Module}
+\begin{itemize}
+\item POST /biometric/register-hand
+\item POST /biometric/verify-hand
+\end{itemize}
+
+\textbf{Functionality:}
+\begin{itemize}
+\item Palm image processing
+\item Feature extraction using MobileNet-based CNN
+\item Matching with stored embeddings
+\end{itemize}
+
+\subsection*{Payment Module}
+\begin{itemize}
+\item POST /payment/create-order
+\item POST /payment/verify-otp
+\item POST /payment/verify-pin
+\item POST /payment/verify-payment
+\end{itemize}
+
+\textbf{Functionality:}
+\begin{itemize}
+\item Payment initialization
+\item Multi-factor verification (OTP + PIN)
+\item Final transaction confirmation
+\end{itemize}
+
+\subsection*{Dashboard Module}
+\begin{itemize}
+\item GET /dashboard/metrics
+\item GET /dashboard/activity-feed
+\item GET /dashboard/payments
+\item GET /dashboard/biometric-stats
+\end{itemize}
+
+\subsection*{Admin Module}
+\begin{itemize}
+\item GET /admin/logs
+\end{itemize}
+
+\section*{Appendix D: Sample Request and Response}
+
+\textbf{Login Request:}
+\begin{verbatim}
+POST /auth/login
+{
+"email": "[user@example.com](mailto:user@example.com)",
+"password": "password123"
+}
+\end{verbatim}
+
+\textbf{Response:}
+\begin{verbatim}
+{
+"access_token": "jwt_token",
+"token_type": "bearer"
+}
+\end{verbatim}
+
+\textbf{Biometric Verification:}
+\begin{verbatim}
+POST /biometric/verify-hand
+Form Data: image file
+\end{verbatim}
+
+\section*{Appendix E: Database Collections}
+
+The PalmPay system uses MongoDB, a NoSQL document-oriented database. The data is organized into collections, where each collection stores JSON-like documents representing different entities of the system.
+
+\subsection*{Users Collection}
+
+This collection stores user credentials and profile-related information required for authentication and authorization.
+
+\begin{itemize}
+\item \textbf{name} -- Name of the user
+\item \textbf{email} -- Unique identifier for login
+\item \textbf{password\_hash} -- Hashed password for secure authentication
+\item \textbf{hashed\_pin} -- Encrypted PIN for transaction verification
+\item \textbf{is\_admin} -- Boolean flag indicating administrative privileges
+\item \textbf{created\_at} -- Timestamp of account creation
+\end{itemize}
+
+\subsection*{Biometric Data Collection}
+
+This collection stores palmprint feature embeddings extracted using the MobileNet-based CNN model.
+
+\begin{itemize}
+\item \textbf{user\_id} -- Reference to the associated user
+\item \textbf{palm\_embedding} -- Feature vector representing the palmprint
+\item \textbf{created\_at} -- Timestamp of biometric enrollment
+\end{itemize}
+
+\subsection*{Transactions Collection}
+
+This collection maintains records of all financial transactions performed within the system.
+
+\begin{itemize}
+\item \textbf{user\_id} -- Reference to the user performing the transaction
+\item \textbf{amount} -- Transaction amount
+\item \textbf{status} -- Status of transaction (success/failure)
+\item \textbf{timestamp} -- Time at which the transaction occurred
+\end{itemize}
+
+\textbf{Note:} Although MongoDB does not enforce relational constraints, logical relationships are maintained using the \texttt{user\_id} field to associate users with biometric data and transactions.
+
+\section*{Appendix F: Security Mechanisms}
+
+The system incorporates multiple security layers:
+
+\begin{itemize}
+\item JWT-based authentication
+\item Password hashing
+\item Secure PIN storage
+\item HTTPS communication
+\item Role-based access control
+\end{itemize}
+
+\section*{Appendix G: Admin Seeder Logic}
+
+\begin{verbatim}
+admin_user = {
+"name": "System Admin",
+"email": "[admin@biometricpay.com](mailto:admin@biometricpay.com)",
+"password_hash": get_password_hash("admin123"),
+"hashed_pin": get_password_hash("1234"),
+"is_admin": True,
+"created_at": datetime.utcnow()
+}
+\end{verbatim}
+
+This ensures a default administrative account is available for system monitoring.
+
+\section*{Appendix H: Development and Deployment}
+
+\textbf{Development:}
+\begin{itemize}
+\item Windows (primary)
+\item Linux (testing)
+\end{itemize}
+
+\textbf{Tools:}
+\begin{itemize}
+\item FastAPI
+\item React + Electron
+\item MongoDB
+\item Podman
+\item Nix
+\end{itemize}
+
+\textbf{Deployment:}
+\begin{itemize}
+\item AWS (backend hosting)
+\item MongoDB Atlas (cloud database)
+\end{itemize}
+
+\section*{Appendix I: System Workflow Summary}
+
+\begin{verbatim}
+User → Frontend → Backend → Biometric Processing → Database → 
+Response
+\end{verbatim}
+
+The workflow ensures secure authentication and transaction execution in real time.

@@ -1,0 +1,17 @@
+\section{Biometric Data Storage}
+
+The PalmPay system securely stores user data, biometric templates, and transaction records using MongoDB. Instead of storing raw palm images, the system stores processed feature embeddings, ensuring both efficiency and privacy.
+
+During the enrollment process, multiple feature vectors are generated from captured palm images. These include geometric features derived from hand landmarks and deep learning–based embeddings extracted using a MobileNet model. Before storage, these feature vectors are encrypted to prevent unauthorized access and ensure data confidentiality.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{media/ch9/fig_5_mongodb.png}
+    \caption{Biometric and User Data Stored in MongoDB}
+\end{screen}
+
+The database is organized into collections such as users, biometrics, and transactions. Each biometric record is linked to a specific user using a unique identifier, enabling efficient retrieval during authentication. The stored biometric templates are in encrypted form and cannot be directly interpreted as raw images, enhancing system security.
+
+The use of MongoDB Atlas provides a scalable and cloud-based storage solution, allowing secure access and high availability. Database interactions are handled through backend APIs, ensuring that direct database access is restricted and controlled.
+
+Overall, the data storage mechanism ensures secure handling of sensitive information while maintaining efficiency and scalability for real-world deployment.

@@ -1,0 +1,43 @@
+\section{Module Design}
+
+The PalmPay system is divided into multiple functional modules, each responsible for a specific part of the overall system. This modular design improves maintainability, scalability, and clarity by separating concerns across different components.
+
+\subsection{User Interface Module}
+
+The User Interface module is implemented using React within an Electron environment, providing a desktop-based application experience. This module handles all user interactions, including login, registration, palm capture, and transaction initiation.
+
+It consists of multiple screens such as authentication pages, biometric capture interfaces, dashboards, and transaction panels. The module captures user input and communicates with the backend through RESTful APIs. It also handles response rendering, status updates, and error feedback.
+
+\subsection{Biometric Enrollment Module}
+
+The Biometric Enrollment module is responsible for registering a user’s palmprint into the system. During enrollment, the system captures palm images using the device camera and processes them through the biometric pipeline.
+
+The captured image is first passed through hand detection using MediaPipe, followed by preprocessing to isolate the region of interest. A CNN-based model extracts feature embeddings, which are then securely stored in the database as the user’s biometric template.
+
+\subsection{Authentication Module}
+
+The Authentication module verifies the identity of the user during login or transaction authorization. It captures a live palm image and processes it using the same pipeline as enrollment.
+
+The extracted features are compared with stored templates using similarity matching algorithms. Based on the computed similarity score, the system determines whether the authentication attempt is valid. This module ensures secure and reliable identity verification.
+
+\subsection{Transaction Management Module}
+
+The Transaction Management module handles the processing of user-initiated transactions after successful authentication. It manages the workflow from transaction request to completion, including validation, authorization, and response generation.
+
+In scenarios requiring higher security, this module can enforce stricter verification mechanisms, ensuring that sensitive transactions are protected. It also logs transaction data for auditing and monitoring purposes.
+
+\subsection{Data Management Module}
+
+The Data Management module is responsible for storing and managing all system data, including user profiles, biometric templates, and transaction records. It uses MongoDB for efficient and scalable data storage.
+
+This module ensures secure data handling through encryption and structured schema design. It also supports efficient retrieval and updating of records required during authentication and transaction processing.
+
+\subsection{Utility and Support Module}
+
+The Utility module provides supporting functionalities such as logging, error handling, security utilities, and communication services like email or OTP handling. These components enhance the reliability and robustness of the system.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/ch4/fig_4_8_module_diagram.png}
+    \caption{Module Design of PalmPay}
+\end{figure}

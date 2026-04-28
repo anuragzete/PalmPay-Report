@@ -1,0 +1,53 @@
+
+\subsection{Biometric Authentication Algorithm}
+
+The biometric authentication process in PalmPay verifies user identity by comparing a live palmprint input with a stored biometric template. The algorithm ensures accurate and secure authentication using feature extraction and similarity matching.
+
+\textbf{Steps:}
+\begin{enumerate}
+    \item Capture a live palm image using the system camera.
+    \item Apply hand detection using MediaPipe to identify hand landmarks.
+    \item Extract the Region of Interest (ROI) corresponding to the palm area.
+    \item Preprocess the ROI by resizing, normalizing, and reducing noise.
+    \item Pass the processed image to the MobileNet-based CNN model to generate a feature embedding.
+    \item Retrieve the stored biometric template associated with the user from the database.
+    \item Compute similarity between the stored template and the query embedding using cosine similarity:
+    
+    \[
+    \text{Similarity} = \frac{A \cdot B}{\|A\| \cdot \|B\|}
+    \]
+    
+    \item Compare the similarity score with a predefined threshold.
+    \item If similarity exceeds the threshold, authenticate the user; otherwise, reject the authentication attempt.
+\end{enumerate}
+
+\subsection{Transaction Processing Algorithm}
+
+The transaction processing algorithm ensures that only authenticated users can perform payment operations. It integrates biometric verification with transaction validation.
+
+\textbf{Steps:}
+\begin{enumerate}
+    \item User initiates a transaction through the frontend interface.
+    \item Verify user authentication status using JWT token validation.
+    \item Capture and process palmprint for biometric verification.
+    \item If biometric authentication is successful, proceed with transaction validation.
+    \item Validate transaction details such as amount and user identity.
+    \item Process the transaction request and update transaction status.
+    \item Store transaction details in the database with timestamp and status.
+    \item Return transaction result to the frontend.
+\end{enumerate}
+
+\subsection{Password Hashing Algorithm (SHA-256)}
+
+To ensure secure storage of user credentials, passwords are hashed using the SHA-256 algorithm before being stored in the database.
+
+\textbf{Steps:}
+\begin{enumerate}
+    \item User provides a plaintext password during registration.
+    \item Apply SHA-256 hashing function to the password.
+    \item Generate a fixed-length hash value.
+    \item Store the hashed password in the database.
+    \item During login, hash the entered password using SHA-256.
+    \item Compare the generated hash with the stored hash.
+    \item If both hashes match, authentication is successful.
+\end{enumerate}

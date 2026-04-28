@@ -1,0 +1,25 @@
+\subsection{Biometric Processing Implementation}
+
+The biometric processing module is a core component of the PalmPay system, responsible for capturing, processing, and verifying palmprint data for user authentication. This module integrates computer vision techniques with deep learning–based feature extraction to enable reliable and contactless identity verification.
+
+The process begins with image acquisition, where the frontend captures a palm image using the system camera. The captured frame is transmitted to the backend, where it undergoes hand detection using MediaPipe. MediaPipe identifies hand landmarks and isolates the region of interest (ROI) corresponding to the palm area, ensuring that only relevant portions of the image are processed.
+
+Following ROI extraction, preprocessing steps are applied to standardize the input. These steps include resizing the image to a fixed resolution, normalization of pixel values, and noise reduction. This preprocessing ensures consistency across varying lighting conditions and hand orientations, improving robustness of the system.
+
+The preprocessed palm image is then passed to a MobileNet-based convolutional neural network, which is used for feature extraction. MobileNet is selected due to its lightweight architecture and efficiency, making it suitable for real-time applications. The model generates a feature embedding that captures the unique characteristics of the user’s palmprint.
+
+During the enrollment phase, the generated feature embedding is stored in the database as a biometric template associated with the user. During authentication, a new embedding is generated from the live input and compared with the stored template using a similarity matching algorithm.
+
+The similarity between two feature vectors is computed using cosine similarity, defined as:
+
+\[
+\text{Similarity} = \frac{A \cdot B}{\|A\| \cdot \|B\|}
+\]
+
+where \(A\) represents the stored template and \(B\) represents the query embedding. The resulting similarity score is compared against a predefined threshold to determine whether the authentication attempt is valid.
+
+If the similarity score exceeds the threshold, the user is authenticated successfully; otherwise, the attempt is rejected. This threshold-based decision mechanism ensures a balance between security and usability.
+
+The biometric module is optimized for real-time performance by combining efficient hand detection (MediaPipe) with lightweight feature extraction (MobileNet). This minimizes processing latency while maintaining acceptable accuracy for authentication.
+
+Overall, the biometric processing implementation provides a secure and efficient mechanism for palmprint-based authentication, forming the foundation of the PalmPay system.

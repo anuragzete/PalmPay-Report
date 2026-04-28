@@ -1,0 +1,15 @@
+\begin{lstlisting}[language=Python, caption=JWT Token Generation (utils/security.py)]
+from datetime import datetime, timedelta
+from jose import jwt
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+ALGORITHM = os.getenv("ALGORITHM")
+
+def create_access_token(data: dict, expires_delta: timedelta = None):
+    to_encode = data.copy()
+    expire = datetime.utcnow() + (
+        expires_delta if expires_delta else timedelta(minutes=1440)
+    )
+    to_encode.update({"exp": expire})
+    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+\end{lstlisting}

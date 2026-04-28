@@ -1,0 +1,15 @@
+\section{System Workflow}
+
+The PalmPay system follows a structured workflow for authentication and transaction processing. The workflow ensures secure and efficient operation from user input to final transaction completion.
+
+\begin{enumerate}
+\item \textbf{User Interaction:} The user initiates an operation such as registration, login, or payment through the frontend application.
+\item \textbf{Data Capture:} For biometric authentication, the system captures the user's palm image using the device camera.
+\item \textbf{Request Transmission:} The captured data and user inputs are sent to the backend via secure HTTPS-based API requests.
+\item \textbf{Input Validation and Authentication:} The backend validates the request and verifies user credentials using JWT-based mechanisms where applicable.
+\item \textbf{Biometric Processing:} The palm image is processed using MediaPipe for hand detection and region extraction. The processed image is then passed through the MobileNet-based CNN model to generate feature embeddings.
+\item \textbf{Matching and Verification:} The generated features are compared with stored biometric templates using similarity matching techniques. Based on the similarity score, authentication is accepted or rejected.
+\item \textbf{Transaction Processing:} Upon successful authentication, the system processes the transaction request through the payment module.
+\item \textbf{Data Storage:} Transaction details and logs are stored in the database for auditing and tracking purposes.
+\item \textbf{Response Delivery:} The backend sends the result (success/failure) back to the frontend, which is displayed to the user.
+\end{enumerate}

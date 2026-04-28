@@ -1,0 +1,15 @@
+\section{Biometric Authentication Output}
+
+The PalmPay system performs real-time biometric authentication by capturing a live palm image and comparing it with previously stored biometric templates. The authentication process integrates hand detection, feature extraction, and similarity matching to determine user identity.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{media/ch9/fig_7_palm_capture.png}
+    \caption{Real-time Biometric Authentication Process}
+\end{screen}
+
+During authentication, the system first detects the hand and extracts the region of interest using MediaPipe. The captured palm image is then processed to generate both geometric and CNN-based feature embeddings. These features are compared with stored templates using a hybrid matching algorithm.
+
+The system produces a confidence score based on similarity measures. If the score exceeds the predefined threshold, the user is successfully authenticated; otherwise, access is denied. This process occurs within a short time frame, ensuring a smooth and responsive user experience.
+
+The results demonstrate that the system is capable of accurately identifying users in real-time while maintaining security through multi-layered verification. The combination of geometric and deep learning–based features improves robustness against variations in hand position, lighting, and orientation.

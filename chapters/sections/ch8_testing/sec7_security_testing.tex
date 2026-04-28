@@ -1,0 +1,68 @@
+\section{Security Testing and Validation}
+
+Security testing was conducted to ensure that the PalmPay system protects sensitive user data, enforces authentication mechanisms, and prevents unauthorized access. The evaluation focused on password security, token-based authentication, biometric data protection, and transaction-level security.
+
+\subsection*{Password Security Testing}
+The password hashing mechanism was tested using various input cases, including long and complex passwords. The system successfully generated secure hashes and verified passwords correctly, ensuring protection against plaintext exposure.
+
+\subsection*{JWT Authentication Testing}
+JSON Web Tokens (JWT) were tested to validate secure session management. Tokens were generated upon successful login and verified for accessing protected endpoints. Invalid or expired tokens were correctly rejected.
+
+\subsection*{Biometric Data Protection}
+Biometric templates stored in the database were verified to be encrypted rather than stored as raw images. Encryption and decryption mechanisms were tested to ensure data confidentiality and integrity.
+
+\subsection*{Transaction Security Testing}
+The payment system was tested under different transaction scenarios. The system correctly enforced multi-layer security:
+\begin{itemize}
+    \item Low-value transactions: Biometric authentication only
+    \item Medium-value transactions: Biometric + PIN verification
+    \item High-value transactions: Biometric + OTP verification
+\end{itemize}
+
+\subsection*{Security Test Results}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{Security Validation Results of Authentication and Data Protection Mechanisms}
+\label{tab:security_testing}
+
+\begin{tabular}{|p{5cm}|p{4cm}|p{3cm}|}
+\hline
+\textbf{Security Component} & \textbf{Expected Behavior} & \textbf{Status} \\
+\hline
+
+Password Hashing &
+Secure hash generation &
+Passed \\
+\hline
+
+Password Verification &
+Correct validation &
+Passed \\
+\hline
+
+JWT Authentication &
+Token validation enforced &
+Passed \\
+\hline
+
+Biometric Encryption &
+Encrypted storage &
+Passed \\
+\hline
+
+OTP Verification &
+Triggered for high-value transactions &
+Passed \\
+\hline
+
+PIN Verification &
+Triggered for medium-value transactions &
+Passed \\
+\hline
+
+\end{tabular}
+\end{table}
+
+Security testing confirms that the PalmPay system implements robust protection mechanisms across authentication, biometric processing, and transaction handling, ensuring a secure environment for users.

@@ -1,0 +1,11 @@
+\section{Performance Observations}
+
+The performance of the PalmPay system was evaluated based on response time, accuracy, and system stability during real-time operation.
+
+Biometric authentication is completed within approximately 1--2 seconds under normal conditions, including image capture, preprocessing, feature extraction, and matching. The use of MediaPipe for hand detection and MobileNet for feature extraction ensures low latency while maintaining acceptable accuracy.
+
+The system demonstrates high consistency when operated under proper lighting conditions and stable hand positioning. Multiple sample enrollment further improves matching reliability by reducing intra-user variation.
+
+However, certain limitations were observed. Extreme lighting conditions, such as very low light or excessive glare, can affect image quality and reduce detection accuracy. Similarly, motion blur due to hand movement may impact feature extraction. These issues are mitigated through built-in image quality checks during enrollment and authentication.
+
+Overall, the system achieves a balance between performance and accuracy, making it suitable for real-time biometric authentication in practical scenarios.

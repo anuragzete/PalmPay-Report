@@ -1,0 +1,59 @@
+\section{System Architecture}
+
+The PalmPay system follows a layered and modular architecture that separates the user interface, backend services, biometric processing, and data storage. This design ensures scalability, maintainability, and clear separation of concerns across different components of the system.
+
+The overall architecture consists of four primary layers: the frontend layer, the backend layer, the biometric processing layer, and the database and deployment layer. Each layer is responsible for a specific set of operations and communicates with other layers through well-defined interfaces.
+
+\subsection{Frontend Architecture}
+
+The frontend of PalmPay is implemented as a desktop application using Electron, which encapsulates a React-based user interface. This design allows the application to run as a standalone desktop system while leveraging modern web technologies for UI development.
+
+The frontend includes multiple user interface components such as login and registration screens, palm capture modules, transaction interfaces, and administrative dashboards. The palm capture functionality utilizes the system camera to acquire hand images, which are then transmitted to the backend for processing.
+
+Communication between the frontend and backend is handled through FastAPI-based APIs over HTTPS. The frontend sends HTTP requests containing user data and captured biometric images, and receives structured JSON responses indicating authentication status or transaction results. This decoupled communication ensures flexibility and ease of integration.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/ch4/fig_4_2_frontend_architecture.png}
+    \caption{Frontend Architecture of PalmPay}
+\end{figure}
+
+\subsection{Backend Architecture}
+
+The backend is developed using FastAPI, which provides a high-performance framework for building API-driven services. It serves as the central component responsible for handling requests from the frontend, coordinating biometric processing, managing authentication, and interacting with the database.
+
+The backend is organized into multiple modules, including API routes, authentication services, biometric processing controllers, transaction management, and utility services such as logging and validation. Each module is designed to handle specific responsibilities, improving modularity and maintainability.
+
+When a request is received, the backend validates the input data, processes the request logic, interacts with the biometric engine if required, and returns a structured JSON response to the frontend. Token-based authentication mechanisms such as JWT are used to secure API communication.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/ch4/fig_4_3_backend_architecture.png}
+    \caption{Backend Architecture of PalmPay}
+\end{figure}
+
+\subsection{Biometric Processing Architecture}
+
+The biometric processing layer is the core component of PalmPay, responsible for extracting and verifying palmprint features. This module integrates MediaPipe for hand detection and a MobileNet-based convolutional neural network for feature extraction.
+
+The process begins with capturing an image of the user's palm. MediaPipe detects the hand and extracts key landmarks, which are then used to isolate the region of interest. The preprocessed image is passed to the MobileNet-based model, which generates a feature embedding representing the unique characteristics of the palmprint.
+
+These features are compared with stored templates using similarity matching techniques such as cosine similarity. Based on the similarity score, the system determines whether the authentication attempt is valid.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/ch4/fig_4_4_biometric_pipeline.png}
+    \caption{Biometric Processing Pipeline}
+\end{figure}
+
+\subsection{Database and Deployment Architecture}
+
+The PalmPay system uses MongoDB as its primary database for storing user information, biometric templates, and transaction records. During development, MongoDB is deployed locally using Podman containers, enabling isolated and reproducible environments. In production, MongoDB Atlas is used as a cloud-hosted database service.
+
+The backend is deployed on AWS infrastructure, ensuring scalability and availability. The frontend runs on client systems as an Electron application and communicates with the backend over HTTPS. Environment management is handled using Nix, which ensures consistency across different development setups.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/ch4/fig_4_5_deployment_architecture.png}
+    \caption{Deployment Architecture of PalmPay}
+\end{figure}

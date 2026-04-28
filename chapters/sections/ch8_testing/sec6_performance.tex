@@ -1,0 +1,59 @@
+\section{Performance Evaluation}
+
+The performance of the PalmPay system was evaluated to measure its efficiency, responsiveness, and reliability during real-time operation. The evaluation focuses on biometric processing time, API response latency, and overall system stability.
+
+\subsection*{Biometric Processing Performance}
+The time required for biometric authentication includes image capture, preprocessing, feature extraction, and matching. On average, the system completes this process within 1--2 seconds, which is suitable for real-time applications.
+
+\subsection*{API Response Time}
+Backend API endpoints were tested for response latency using automated scripts. Most requests, including authentication and data retrieval, responded within 300--500 milliseconds under normal load conditions.
+
+\subsection*{System Stability}
+The system was tested under repeated operations, including multiple authentication attempts and transactions. No crashes or critical failures were observed, indicating stable performance during continuous usage.
+
+\subsection*{Accuracy and Reliability}
+The hybrid biometric model combining geometric and CNN-based features demonstrated high accuracy. The system consistently verified legitimate users while rejecting unauthorized attempts, with a low false rejection rate under controlled conditions.
+
+\subsection*{Performance Metrics}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{Performance Metrics of PalmPay System}
+\label{tab:performance}
+
+\begin{tabular}{|p{6cm}|p{5cm}|}
+\hline
+\textbf{Metric} & \textbf{Observed Value} \\
+\hline
+
+Biometric Processing Time &
+1--2 seconds \\
+\hline
+
+API Response Time &
+300--500 ms \\
+\hline
+
+Authentication Accuracy &
+92--96\% \\
+\hline
+
+False Rejection Rate &
+Low \\
+\hline
+
+System Stability &
+High \\
+\hline
+
+\end{tabular}
+\end{table}
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{media/ch8/img_5.jpeg}
+    \caption{Performance Evaluation Logs Showing Authentication and Processing Metrics}
+\end{screen}
+
+The performance evaluation indicates that the PalmPay system achieves a balance between speed, accuracy, and reliability, making it suitable for practical biometric payment applications.

@@ -1,0 +1,42 @@
+\section{Review of Existing Systems}
+
+The evolution of digital payment systems has led to the widespread adoption of various authentication mechanisms, each designed to balance security, convenience, and scalability. However, despite significant advancements, existing systems still exhibit limitations that hinder their effectiveness in providing a fully secure and seamless payment experience. This section examines the major categories of existing payment systems and their associated challenges.
+
+\textbf{Card-Based Payment Systems:}  
+Traditional payment methods such as credit and debit cards rely on physical tokens combined with authentication mechanisms like PINs or signatures. While these systems are widely accepted and easy to use, they are highly vulnerable to fraud techniques such as card cloning, skimming, and unauthorized access \cite{mroz2022}. Since authentication is based on possession (card) and knowledge (PIN), attackers can compromise these factors relatively easily. Additionally, users must carry physical cards, making the system dependent on external objects.
+
+\textbf{Mobile and Digital Wallet Payments:}  
+With the rise of smartphones, digital payment platforms such as UPI, mobile wallets, and NFC-based systems have gained popularity. These systems offer enhanced convenience and faster transactions compared to traditional methods. However, they are heavily dependent on mobile devices and network connectivity. Device theft, malware attacks, and unauthorized access to mobile applications pose significant risks \cite{aboukadri2024}. Although mobile payments often integrate biometric authentication (e.g., fingerprint or face unlock), they still rely on the device as an intermediary, limiting true device independence.
+
+\textbf{Biometric Authentication Systems:}  
+Biometric systems have been introduced to improve security by using unique physiological traits such as fingerprints, facial features, iris patterns, or voice recognition. Unlike traditional methods, biometric authentication links transactions directly to the user’s identity rather than to a device or password \cite{shao2024}.  
+
+Common biometric modalities include:
+\begin{itemize}
+\item \textbf{Fingerprint Recognition:} Widely used in smartphones and payment cards, offering fast authentication but susceptible to spoofing and sensor degradation.
+\item \textbf{Facial Recognition:} Enables contactless authentication but is affected by lighting conditions, camera quality, and potential spoofing attacks.
+\item \textbf{Iris and Voice Recognition:} Highly accurate but require specialized hardware or controlled environments, limiting widespread adoption.
+\end{itemize}
+
+Despite their advantages, biometric systems introduce concerns related to privacy, data protection, and irreversible data compromise, as biometric traits cannot be changed if leaked \cite{sumalatha2025}.
+
+\textbf{Biometric Payment Systems:}  
+Modern payment systems increasingly integrate biometric authentication to enhance security and user experience. In these systems, users register their biometric data, which is later used to verify identity during transactions. The typical workflow involves enrollment, biometric capture, feature matching, and payment authorization \cite{zhang2019}. Biometric payments improve convenience by eliminating the need for passwords or cards and provide stronger identity verification compared to traditional methods.
+
+However, existing biometric payment solutions still face challenges such as:
+\begin{itemize}
+\item Dependence on specific devices or sensors
+\item Vulnerability to spoofing without proper liveness detection
+\item Privacy and regulatory concerns regarding biometric data storage
+\item Limited scalability in diverse real-world environments
+\end{itemize}
+
+\textbf{Palm-Based Biometric Systems:}  
+Palmprint and palm vein recognition systems represent an emerging category within biometric authentication. These systems utilize the unique patterns present in the human palm, including lines, textures, and vein structures, to verify identity. Palm-based systems offer advantages such as a larger feature area, higher uniqueness, and improved resistance to spoofing. They also support contactless interaction, making them suitable for hygienic and high-frequency usage scenarios \cite{grosz2024, chen2019}.
+
+Despite these advantages, palm-based payment systems are still in the early stages of adoption and face challenges related to system standardization, deployment cost, and integration with existing financial infrastructures.
+
+\textbf{Summary:}  
+Existing payment systems have evolved from traditional card-based methods to advanced biometric authentication mechanisms. While each approach offers improvements in convenience and security, none fully addresses all challenges simultaneously. Limitations such as device dependency, vulnerability to attacks, privacy concerns, and lack of scalability highlight the need for a more robust and integrated solution.
+
+These observations form the basis for exploring palmprint-based biometric payment systems, which aim to combine security, usability, and scalability into a unified framework, as proposed in PalmPay.

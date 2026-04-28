@@ -1,0 +1,69 @@
+\section{System Testing}
+
+System testing was conducted to validate the complete functionality of the PalmPay system as an integrated application. This phase ensures that all modules—frontend, backend, biometric processing, and payment system—operate cohesively under real-world conditions.
+
+\subsection*{End-to-End Workflow Testing}
+The full system workflow was tested, including user registration, biometric enrollment, authentication, and transaction processing. Each stage was verified to ensure correct execution and smooth transition between steps.
+
+\subsection*{Authentication Testing}
+Biometric authentication was tested using valid and invalid inputs. The system successfully verified legitimate users and rejected unauthorized attempts based on similarity thresholds and validation checks.
+
+\subsection*{Transaction Flow Testing}
+Payment processing was tested under different scenarios, including low, medium, and high-value transactions. The system correctly enforced security layers such as biometric verification, PIN validation, and OTP authentication based on transaction value.
+
+\subsection*{Error Handling}
+The system was tested for robustness by introducing invalid inputs, missing data, and incorrect credentials. Appropriate error messages and status codes were returned, ensuring reliability and user guidance.
+
+\subsection*{Test Results Summary}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{End-to-End System Testing Results for PalmPay}
+\label{tab:system_testing}
+
+\begin{tabular}{|p{4cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Test Scenario} & \textbf{Expected Outcome} & \textbf{Actual Result} & \textbf{Status} \\
+\hline
+
+User Registration &
+Successful account creation &
+Account created &
+Passed \\
+\hline
+
+Biometric Enrollment &
+Feature extraction and storage &
+Completed successfully &
+Passed \\
+\hline
+
+User Authentication &
+Valid user verified &
+Verified &
+Passed \\
+\hline
+
+Invalid Authentication &
+Unauthorized user rejected &
+Rejected &
+Passed \\
+\hline
+
+Payment Processing &
+Transaction executed securely &
+Completed &
+Passed \\
+\hline
+
+\end{tabular}
+\end{table}
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{media/ch8/img_4.jpeg}
+    \caption{System Testing Output Demonstrating End-to-End Workflow Execution}
+\end{screen}
+
+System testing confirms that the PalmPay application performs reliably across all major functionalities and is capable of handling real-world usage scenarios.

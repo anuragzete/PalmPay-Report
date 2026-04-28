@@ -1,0 +1,55 @@
+\subsection{Feature Extraction Model (MobileNet-based CNN)}
+
+The PalmPay system uses a MobileNet-based convolutional neural network for extracting discriminative features from palmprint images. MobileNet is chosen due to its lightweight architecture, making it suitable for real-time applications with limited computational resources.
+
+\textbf{Model Overview:}
+MobileNet is a deep convolutional neural network that utilizes depthwise separable convolutions to reduce the number of parameters and computational cost while maintaining accuracy.
+
+\textbf{Input:}
+Preprocessed palmprint image (Region of Interest)
+
+\textbf{Output:}
+Fixed-length feature embedding representing the unique characteristics of the palmprint
+
+\textbf{Working:}
+\begin{itemize}
+    \item The input image is passed through multiple convolutional layers.
+    \item Depthwise separable convolutions extract spatial and channel-wise features efficiently.
+    \item Activation functions introduce non-linearity.
+    \item The final layers produce a compact feature vector (embedding).
+\end{itemize}
+
+\textbf{Reason for Selection:}
+\begin{itemize}
+    \item Low computational complexity
+    \item Suitable for real-time inference
+    \item High efficiency on standard hardware
+\end{itemize}
+
+\subsection{Hand Detection Model (MediaPipe)}
+
+MediaPipe is used for real-time hand detection and landmark extraction. It provides a robust and efficient solution for identifying hand regions in live camera input.
+
+\textbf{Model Overview:}
+MediaPipe Hands is a machine learning pipeline that detects hand presence and extracts 21 key landmark points representing the structure of the hand.
+
+\textbf{Input:}
+Raw image frame captured from the camera
+
+\textbf{Output:}
+Hand landmarks and bounding region for the palm
+
+\textbf{Working:}
+\begin{itemize}
+    \item Detects the presence of a hand in the input frame.
+    \item Identifies key landmarks such as finger joints and palm base.
+    \item Computes the bounding region corresponding to the palm.
+    \item Extracts the Region of Interest (ROI) for further processing.
+\end{itemize}
+
+\textbf{Reason for Selection:}
+\begin{itemize}
+    \item Real-time performance
+    \item High detection accuracy
+    \item Lightweight and efficient for continuous input processing
+\end{itemize}

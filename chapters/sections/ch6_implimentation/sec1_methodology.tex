@@ -1,0 +1,13 @@
+\section{Methodology}
+
+The PalmPay system is developed using a modular and layered methodology, ensuring separation of concerns, scalability, and ease of maintenance. The implementation is divided into three primary subsystems: the frontend application, the backend service layer, and the biometric processing module. Each subsystem is designed to operate independently while maintaining seamless integration through well-defined interfaces.
+
+The development process follows a structured workflow consisting of multiple stages. Initially, system requirements were analyzed to identify key functionalities such as user registration, biometric authentication, secure transaction processing, and real-time system interaction. Based on these requirements, a system architecture was designed to integrate user interface components, backend services, and biometric verification mechanisms.
+
+The frontend subsystem is implemented using Electron and React, providing a desktop-based user interface for registration, authentication, palmprint capture, and transaction initiation. The backend subsystem, built using FastAPI, handles API requests, authentication, business logic, and communication with the database and biometric module. The biometric subsystem processes palm images using MediaPipe for hand detection and a MobileNet-based convolutional neural network for feature extraction and matching.
+
+The system operates through a sequential workflow. A user first registers by providing personal details and enrolling their palmprint. During authentication, a live palm image is captured and processed to extract features, which are then compared with stored templates. Upon successful verification, the system authorizes the transaction and records it in the database.
+
+The development process also incorporates environment consistency and deployment considerations. Local development is performed using containerized and isolated environments, while production deployment utilizes cloud services such as AWS and MongoDB Atlas. Secure communication is ensured through HTTPS protocols, and sensitive data is protected using encryption and token-based authentication.
+
+This methodology enables the PalmPay system to achieve a balance between performance, security, and scalability, while maintaining a clear separation between user interaction, system logic, and biometric processing components.

@@ -1,0 +1,23 @@
+\section{System Components}
+
+The PalmPay system is composed of multiple interconnected components, each responsible for a specific functionality within the overall payment and authentication process. These components are designed to operate independently while maintaining seamless interaction through well-defined interfaces.
+
+\subsection{Frontend Application}
+
+The frontend is implemented as a desktop application using Electron and React. It provides the user interface for registration, login, palm capture, and transaction operations. The application interacts with the backend through API calls over HTTPS and ensures a smooth user experience.
+
+\subsection{Backend Services}
+
+The backend is developed using FastAPI and serves as the core processing layer of the system. It handles API requests, performs input validation, manages authentication using JWT, and coordinates communication between different system components. It also implements business logic related to user management and transaction processing.
+
+\subsection{Biometric Processing Module}
+
+This module is responsible for palmprint recognition. It uses MediaPipe to detect hand landmarks and extract the region of interest from the input image. The extracted region is processed using a MobileNet-based convolutional neural network to generate feature embeddings. These embeddings are compared with stored templates using similarity-based matching techniques.
+
+\subsection{Database System}
+
+MongoDB is used as the database to store user information, biometric templates, and transaction records. The database ensures efficient data retrieval and secure storage of sensitive information required for authentication and transaction tracking.
+
+\subsection{Payment Processing Layer}
+
+This component handles transaction validation and interaction with external payment services. It ensures that transactions are processed only after successful biometric authentication and maintains transaction logs for auditing purposes.

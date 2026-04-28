@@ -1,0 +1,50 @@
+\section{Non-Functional Requirements}
+
+The non-functional requirements define the quality attributes, constraints, and performance expectations of the PalmPay system.
+
+\subsection{Performance}
+\begin{itemize}
+\item The system shall complete user authentication within 2--3 seconds under normal operating conditions.
+\item The system shall support concurrent users without significant degradation in response time.
+\item The backend APIs shall respond within acceptable latency limits for real-time transaction processing.
+\end{itemize}
+
+\subsection{Security}
+\begin{itemize}
+\item The system shall encrypt sensitive data, including biometric templates and user information.
+\item The system shall use secure communication protocols (HTTPS/TLS) for all data transmission.
+\item The system shall implement token-based authentication (JWT) for secure session management.
+\item The system shall protect against unauthorized access and replay attacks.
+\end{itemize}
+
+\subsection{Reliability}
+\begin{itemize}
+\item The system shall ensure consistent operation with minimal downtime.
+\item The system shall handle failures gracefully and provide appropriate error messages.
+\item The system shall maintain data integrity during transactions and system failures.
+\end{itemize}
+
+\subsection{Scalability}
+\begin{itemize}
+\item The system shall support scaling of backend services on cloud infrastructure (AWS).
+\item The system shall handle increasing numbers of users and transactions efficiently.
+\end{itemize}
+
+\subsection{Usability}
+\begin{itemize}
+\item The system shall provide an intuitive and user-friendly interface via the Electron application.
+\item The system shall require minimal user interaction for authentication and payment processes.
+\item The system shall provide clear feedback for successful and failed operations.
+\end{itemize}
+
+\subsection{Maintainability}
+\begin{itemize}
+\item The system shall follow a modular architecture to enable easy updates and maintenance.
+\item The codebase shall be structured and documented for ease of development and debugging.
+\end{itemize}
+
+\subsection{Portability}
+\begin{itemize}
+\item The system shall be deployable across different operating systems and environments.
+\item The use of containerization (Podman) shall ensure consistent deployment.
+\end{itemize}

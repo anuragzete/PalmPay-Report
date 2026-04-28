@@ -1,0 +1,47 @@
+\subsection{Secure Payment Authorization Pipeline}
+
+The following snippet demonstrates a zero-trust payment flow where biometric verification is mandatory before initiating a transaction, followed by risk-based multi-factor authentication.
+
+\begin{lstlisting}[language=Python, caption=Secure Payment Flow (payment/routes.py)]
+
+# Step 1: Biometric Verification
+landmarks, h_type = detector.find_position(img)
+
+new_vector = FeatureExtractor.extract_features(landmarks)
+new_cnn_vector = extractor.extract_cnn_features(img)
+
+stored_geo = decrypt_template(biometric_data["feature_vectors"])
+stored_cnn = decrypt_template(biometric_data["cnn_features"])
+
+match_result, _ = Matcher.verify(
+    new_geo=new_vector,
+    stored_geo=stored_geo,
+    new_cnn=new_cnn_vector,
+    stored_cnn=stored_cnn,
+    current_hand_type=h_type,
+    enrolled_hand_type=biometric_data.get("hand_type")
+)
+
+if match_result["status"] != "VERIFIED":
+    raise HTTPException(status_code=401, detail="Biometric verification failed")
+
+
+# Step 2: Risk-Based Authentication
+
+# Tier 1: Low-value (Biometric only)
+if amount < 2000:
+    pass
+
+# Tier 2: Medium-value (Biometric + PIN)
+elif 2000 <= amount <= 10000:
+    return {"pin_required": True}
+
+# Tier 3: High-value (Biometric + OTP)
+elif amount > 10000:
+    return {"otp_required": True}
+
+
+# Step 3: Create Payment Order
+order = razorpay_service.create_order(amount)
+
+\end{lstlisting}

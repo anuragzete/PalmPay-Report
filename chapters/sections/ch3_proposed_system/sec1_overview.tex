@@ -1,0 +1,15 @@
+\section{Proposed System Overview}
+
+PalmPay is a contactless biometric payment system designed to provide secure and device-independent authentication using palmprint recognition. The proposed system aims to overcome the limitations of traditional payment methods by eliminating the need for physical tokens such as cards or mobile devices, while ensuring reliable and real-time transaction processing.
+
+The system is based on a modular architecture consisting of four primary components: the frontend application, backend services, biometric processing module, and database system. The frontend, developed using React and Electron, provides an intuitive interface for user interaction, including registration, authentication, and transaction operations.
+
+The backend, implemented using FastAPI, acts as the central processing unit of the system. It handles API requests, manages authentication using JWT, coordinates biometric verification, and processes transaction logic. The backend communicates with the database and biometric module to ensure secure and efficient operation.
+
+The biometric processing module is responsible for palmprint recognition. It uses MediaPipe for real-time hand detection and region-of-interest extraction, followed by feature extraction using a MobileNet-based convolutional neural network. The extracted features are compared with stored templates using similarity-based matching techniques to verify user identity.
+
+MongoDB is used as the database system to store user information, biometric templates, and transaction records. The system ensures secure storage and efficient retrieval of data required for authentication and transaction processing.
+
+The overall workflow begins with user input through the frontend, followed by secure communication with the backend over HTTPS. The backend processes the request, invokes the biometric module if required, and returns the result to the frontend. Upon successful authentication, transactions are processed and recorded in the database.
+
+The proposed system is designed to be scalable, secure, and efficient, making it suitable for real-world deployment scenarios. It provides a unified solution that integrates biometric authentication with digital payment functionality, addressing the limitations identified in existing systems.

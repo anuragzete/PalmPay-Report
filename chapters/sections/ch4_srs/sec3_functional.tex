@@ -1,0 +1,55 @@
+\section{Functional Requirements}
+
+The functional requirements define the core operations and behavior of the PalmPay system. These describe what the system must do to support biometric authentication and secure payment processing.
+
+\subsection{User Registration}
+\begin{itemize}
+\item The system shall allow users to create an account by providing basic details.
+\item The system shall validate and store user information securely in the database.
+\end{itemize}
+
+\subsection{Palmprint Enrollment}
+\begin{itemize}
+\item The system shall capture palm images using a camera.
+\item The system shall process the captured image using MediaPipe for hand detection.
+\item The system shall extract biometric features using a CNN model.
+\item The system shall store encrypted biometric templates in the database.
+\end{itemize}
+
+\subsection{User Authentication}
+\begin{itemize}
+\item The system shall capture a live palm image during authentication.
+\item The system shall extract features and compare them with stored templates.
+\item The system shall authenticate the user based on similarity threshold.
+\end{itemize}
+
+\subsection{Payment Processing}
+\begin{itemize}
+\item The system shall initiate a payment request after successful authentication.
+\item The system shall process transactions through backend APIs.
+\item The system shall confirm transaction success or failure to the user.
+\end{itemize}
+
+\subsection{Risk-Based Authentication}
+\begin{itemize}
+\item The system shall apply additional verification for high-value transactions.
+\item The system shall adjust authentication strictness based on transaction risk.
+\end{itemize}
+
+\subsection{Transaction Management}
+\begin{itemize}
+\item The system shall record all transactions in the database.
+\item The system shall allow users to view transaction history.
+\end{itemize}
+
+\subsection{Admin Functionality}
+\begin{itemize}
+\item The system shall allow administrators to monitor users and transactions.
+\item The system shall provide access to logs and system activity.
+\end{itemize}
+
+\subsection{API Communication}
+\begin{itemize}
+\item The system shall communicate between frontend and backend using REST APIs.
+\item The system shall handle API responses and errors appropriately.
+\end{itemize}

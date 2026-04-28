@@ -1,0 +1,48 @@
+\subsection{API Design and Integration}
+
+The PalmPay system uses FastAPI to implement HTTP-based communication between the frontend and backend. The Electron-React frontend interacts with the backend through structured RESTful API endpoints over HTTPS, enabling secure and reliable data exchange.
+
+The API design follows a request–response model using JSON as the data format. Each endpoint is responsible for a specific functionality such as authentication, biometric processing, or transaction handling. This modular API structure simplifies integration and improves maintainability.
+
+The primary API endpoints implemented in the system include:
+
+\begin{itemize}
+    \item \textbf{/register:} Accepts user details such as name, email, password, and PIN, and stores them securely in the database.
+    
+    \item \textbf{/login:} Authenticates users based on credentials and returns a JWT token for session management.
+    
+    \item \textbf{/enroll:} Receives palm images, processes them through the biometric pipeline, and stores feature embeddings in the database.
+    
+    \item \textbf{/verify:} Performs biometric authentication by comparing live palm input with stored templates and returns an authentication result.
+    
+    \item \textbf{/transaction:} Handles transaction requests after successful authentication and records the transaction details.
+\end{itemize}
+
+Each API request is validated using FastAPI’s data validation mechanisms. Request schemas ensure that only correctly structured data is processed, reducing the risk of errors and invalid inputs. Invalid requests are rejected with appropriate error responses.
+
+Authentication-protected endpoints require a valid JWT token, which is included in the request headers. The backend verifies the token before processing the request, ensuring secure access control.
+
+Responses are returned in a consistent JSON format containing status indicators, messages, and relevant data. This structured response format simplifies frontend handling and improves debugging.
+
+An example of a typical API request and response is shown below:
+
+\textbf{Request (POST /login):}
+\begin{verbatim}
+{
+  "email": "user@example.com",
+  "password": "secure_password"
+}
+\end{verbatim}
+
+\textbf{Response:}
+\begin{verbatim}
+{
+  "status": "success",
+  "token": "jwt_token_here",
+  "user_id": "12345"
+}
+\end{verbatim}
+
+FastAPI also provides an interactive API documentation interface (Swagger UI), which is used during development for testing endpoints and validating request formats. This improves development efficiency and ensures correctness of API interactions.
+
+Overall, the API design enables efficient communication between system components, supporting secure authentication, biometric verification, and transaction processing within the PalmPay system.

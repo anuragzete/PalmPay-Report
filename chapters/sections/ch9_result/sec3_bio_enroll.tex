@@ -1,0 +1,25 @@
+\section{Biometric Enrollment Process}
+
+The biometric enrollment process is a critical component of the PalmPay system, enabling users to register their palmprint for future authentication. This process is designed to ensure accuracy, consistency, and robustness of the captured biometric data.
+
+During enrollment, the user is prompted to present their palm in front of the system camera. The application captures multiple frames in real-time to ensure reliable data acquisition. The system provides visual feedback to assist the user in properly positioning their hand, improving the quality of captured images.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{media/ch9/fig_3_palm_capture.jpeg}
+    \caption{Palmprint Capture Interface with Live Input}
+\end{screen}
+
+Each captured frame undergoes preprocessing and validation. Image quality checks such as brightness, blur detection, and hand positioning are performed to ensure that only suitable samples are used for enrollment. This reduces the chances of inaccurate or inconsistent biometric templates.
+
+The system uses MediaPipe to detect hand landmarks and extract the region of interest corresponding to the palm. These landmarks are then processed to generate both geometric features and deep learning–based feature embeddings.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{media/ch9/fig_7_palm_capture.png}
+    \caption{Hand Landmark Detection and Biometric Processing}
+\end{screen}
+
+Multiple valid samples are collected and stored to improve matching reliability. The extracted features are encrypted before being saved in the database, ensuring that raw biometric data is never exposed.
+
+Overall, the biometric enrollment process ensures high-quality data capture, robust feature extraction, and secure storage, forming the foundation of the PalmPay authentication system.

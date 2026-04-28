@@ -1,0 +1,37 @@
+\subsection{Frontend API Integration Layer}
+
+The following snippet demonstrates how the frontend communicates with backend services using Axios with token-based authentication.
+
+\begin{lstlisting}[language=JavaScript, caption={Frontend API Service Layer}]
+
+const api = axios.create({
+    baseURL: 'http://127.0.0.1:8000',
+});
+
+// Attach JWT token to every request
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem('token');
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+});
+
+// Authentication APIs
+export const authService = {
+    login: (credentials) =>
+        api.post('/auth/login', new URLSearchParams(credentials)),
+
+    register: (userData) =>
+        api.post('/auth/register', userData),
+};
+
+// Payment API
+export const paymentService = {
+    createOrder: (formData) =>
+        api.post('/payment/create-order', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+        }),
+};
+
+\end{lstlisting}

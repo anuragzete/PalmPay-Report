@@ -1,0 +1,18 @@
+\begin{lstlisting}[language=Python, caption=Biometric Template Encryption (utils/security.py)]
+from cryptography.fernet import Fernet
+import base64, hashlib, json
+
+_encryption_key = base64.urlsafe_b64encode(
+    hashlib.sha256(SECRET_KEY.encode()).digest()
+)
+_cipher_suite = Fernet(_encryption_key)
+
+def encrypt_template(data: list) -> str:
+    json_str = json.dumps(data)
+    encrypted_bytes = _cipher_suite.encrypt(json_str.encode())
+    return encrypted_bytes.decode()
+
+def decrypt_template(token: str) -> list:
+    decrypted_bytes = _cipher_suite.decrypt(token.encode())
+    return json.loads(decrypted_bytes.decode())
+\end{lstlisting}

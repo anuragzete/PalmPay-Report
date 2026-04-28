@@ -1,0 +1,33 @@
+\section{Limitations}
+
+Despite providing a secure and contactless biometric payment mechanism, the PalmPay system has certain limitations that need to be considered for practical deployment and future improvements.
+
+\begin{enumerate}
+
+\item \textbf{Dependence on Camera Quality:}  
+The accuracy of palmprint recognition is influenced by the quality of the camera used. Low-resolution or poor-quality cameras may result in reduced feature extraction accuracy and higher chances of authentication failure.
+
+\item \textbf{Sensitivity to Environmental Conditions:}  
+Factors such as lighting variations, background noise, and improper hand positioning can affect the performance of the palmprint detection and recognition process, although preprocessing techniques attempt to mitigate these effects.
+
+\item \textbf{Model Accuracy Constraints:}  
+The CNN-based recognition model is dependent on the training dataset and may not generalize perfectly to all real-world scenarios. Variations in hand orientation, occlusion, or unseen patterns can impact accuracy.
+
+\item \textbf{Internet Dependency:}  
+The system relies on backend services hosted on cloud infrastructure (AWS) for authentication and transaction processing. A stable internet connection is required for real-time operation, limiting usability in low-connectivity environments.
+
+\item \textbf{Scalability Challenges:}  
+As the number of users increases, the system may require optimization in database queries and matching algorithms to maintain performance and low latency.
+
+\item \textbf{Security Risks in Biometric Systems:}  
+Although biometric templates are stored securely, any compromise of stored data may pose privacy risks, as biometric identifiers cannot be easily changed like passwords.
+
+\item \textbf{User Adoption and Familiarity:}  
+Users may initially hesitate to adopt biometric payment systems due to privacy concerns or lack of familiarity with palm-based authentication methods.
+
+\item \textbf{Hardware Accessibility:}  
+While the system uses standard cameras instead of specialized sensors, availability of compatible devices with adequate camera quality is still required for reliable operation.
+
+\end{enumerate}
+
+These limitations highlight areas for future enhancement, including improving robustness under varying conditions, optimizing performance for large-scale deployment, and enhancing user trust and adoption.

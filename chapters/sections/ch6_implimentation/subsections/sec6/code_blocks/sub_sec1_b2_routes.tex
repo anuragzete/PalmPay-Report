@@ -1,0 +1,19 @@
+
+\begin{lstlisting}[language=Python, caption=User Authentication and Token Generation (auth/routes.py)]
+user = await db.users.find_one({"email": form_data.username})
+
+if not user or not verify_password(form_data.password, user["password_hash"]):
+    raise HTTPException(status_code=401, detail="Invalid credentials")
+
+access_token = create_access_token(data={"sub": user["email"]})
+
+return {
+    "access_token": access_token,
+    "token_type": "bearer",
+    "user": {
+        "id": str(user["_id"]),
+        "name": user["name"],
+        "email": user["email"]
+    }
+}
+\end{lstlisting}

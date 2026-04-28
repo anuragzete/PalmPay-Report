@@ -1,0 +1,19 @@
+\subsection{Backend Implementation}
+
+The backend of the PalmPay system is implemented using FastAPI, a high-performance Python framework designed for building scalable and efficient API-based services. It serves as the central processing unit of the system, handling client requests, authentication, biometric verification coordination, and transaction management.
+
+The backend follows a modular architecture, where different functionalities are separated into distinct components. The primary modules include authentication services, biometric processing coordination, transaction management, and utility services such as logging and error handling. This modular design improves maintainability and enables independent development and testing of each component.
+
+The request lifecycle begins when the frontend sends an HTTPS request to the backend. The request is routed through FastAPI-defined endpoints, where input validation is performed using predefined data models. Authentication is enforced using JSON Web Tokens (JWT), ensuring that only authorized users can access protected endpoints.
+
+The authentication module manages user registration, login, and session handling. User credentials are securely stored using hashing techniques, and JWT tokens are generated upon successful login. These tokens are required for subsequent requests and are validated at the backend before processing.
+
+The backend also coordinates the biometric verification process. When a palm image is received, it is forwarded to the biometric processing pipeline. The pipeline performs hand detection, region-of-interest extraction, and feature embedding generation. The extracted features are then compared with stored templates, and the result is returned to the backend for decision-making.
+
+The transaction management module handles user-initiated transactions after successful authentication. It validates transaction data, processes requests, and records transaction outcomes in the database. All transactions are logged to maintain traceability and support auditing.
+
+A dedicated data access layer is implemented to manage interactions with the MongoDB database. This layer performs create, read, update, and delete (CRUD) operations for user data, biometric templates, and transaction records. The separation of database logic from business logic enhances system organization and scalability.
+
+Error handling and logging mechanisms are integrated throughout the backend to ensure reliability. Structured responses are returned to the frontend, providing clear status messages for both successful and failed operations.
+
+Overall, the backend implementation ensures secure authentication, efficient request handling, and seamless coordination between system components, forming the core operational layer of the PalmPay system.

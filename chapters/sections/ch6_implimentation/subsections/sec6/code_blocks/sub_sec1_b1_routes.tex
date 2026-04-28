@@ -1,0 +1,38 @@
+\begin{lstlisting}[language=Python, caption=Biometric Enrollment and Secure Registration (auth/routes.py)]
+for image in images:
+    contents = await image.read()
+    nparr = np.frombuffer(contents, np.uint8)
+    img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+
+    is_good, _ = detector.check_image_quality(img)
+    if not is_good:
+        continue
+
+    detector.find_hands(img)
+    landmarks, h_type = detector.find_position(img)
+
+    if landmarks and h_type:
+        features = FeatureExtractor.extract_features(landmarks)
+        cnn_feat = extractor.extract_cnn_features(img)
+
+        if features and cnn_feat:
+            feature_vectors.append(features)
+            cnn_feature_vectors.append(cnn_feat)
+            hand_types.append(h_type)
+
+# Validation
+if len(feature_vectors) < 5:
+    raise HTTPException(status_code=422, detail="Insufficient samples")
+
+if len(set(hand_types)) > 1:
+    raise HTTPException(status_code=400, detail="Inconsistent hand type")
+
+# Secure Storage
+await db.biometrics.insert_one({
+    "user_id": user_id,
+    "feature_vectors": encrypt_template(feature_vectors),
+    "cnn_features": encrypt_template(cnn_feature_vectors),
+    "hand_type": hand_types[0]
+})
+\end{lstlisting}
+

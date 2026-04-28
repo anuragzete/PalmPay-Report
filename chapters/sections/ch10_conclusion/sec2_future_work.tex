@@ -1,0 +1,33 @@
+\section{Future Work}
+
+While the PalmPay system demonstrates a functional and secure biometric payment framework, several enhancements can be explored to improve its robustness, scalability, and real-world applicability.
+
+\begin{itemize}
+
+\item \textbf{Improved Model Accuracy and Generalization:}  
+The current CNN-based palmprint recognition model can be further enhanced by training on larger and more diverse datasets, including variations in skin tone, lighting conditions, hand orientation, and background complexity. Incorporating advanced architectures such as hybrid CNN-Transformer models or fine-tuned pretrained networks can improve feature extraction and robustness. Additionally, techniques such as data augmentation, domain adaptation, and continuous model retraining can help the system generalize better to real-world scenarios.
+
+\item \textbf{Custom Hardware with Specialized Imaging:}  
+Future iterations of PalmPay can integrate dedicated hardware solutions, such as cameras equipped with infrared (IR) sensors or depth-sensing capabilities. These enhancements would allow better capture of palm features under varying lighting conditions and improve resistance to spoofing attacks. Custom hardware can also standardize image acquisition, reducing variability and increasing overall system reliability in deployment environments.
+
+\item \textbf{Edge-Based Client System using Embedded Devices:}  
+The system can be extended by deploying the client-side application and biometric model on embedded platforms such as Raspberry Pi. This would enable localized processing of palmprint data, reducing dependency on continuous network connectivity for initial authentication. Edge-based processing can also decrease latency, improve response time, and enhance privacy by minimizing the transmission of raw biometric data to the server.
+
+\item \textbf{Fraud Detection using Behavioral Analysis:}  
+An advanced fraud detection layer can be introduced by analyzing user transaction patterns and spending behavior. Machine learning models can be trained to identify anomalies such as unusual transaction amounts, frequency, or location. By combining biometric authentication with behavioral analytics, the system can provide an additional layer of security and flag potentially fraudulent activities in real time.
+
+\item \textbf{Tamper Resistance and Liveness Detection:}  
+To further strengthen security, the system can incorporate tamper detection and liveness verification mechanisms. This includes detecting whether the palm being presented is from a live user or a fraudulent attempt using images, videos, or replicas. Techniques such as motion analysis, depth sensing, thermal imaging, or challenge-response mechanisms can be integrated to ensure that authentication occurs only with genuine user interaction.
+
+\item \textbf{Scalability Optimization:}  
+As the number of users increases, optimizing database queries, indexing strategies, and biometric matching algorithms becomes essential. Implementing efficient search techniques such as approximate nearest neighbor (ANN) indexing and distributed database architectures can significantly improve performance in large-scale deployments.
+
+\item \textbf{Advanced Security Enhancements:}  
+Future work can include the implementation of stronger biometric template protection mechanisms, such as cancelable biometrics or secure hashing techniques. Additionally, multi-factor authentication can be integrated for high-value transactions, combining biometric verification with secondary authentication methods to further enhance system security.
+
+\item \textbf{Integration with Real-World Payment Gateways:}  
+Expanding the system to integrate with actual banking APIs and payment gateways will enable real-world deployment and usability. This includes compliance with financial regulations, secure transaction routing, and interoperability with existing payment infrastructures.
+
+\end{itemize}
+
+These enhancements aim to transform PalmPay from a functional prototype into a robust, scalable, and production-ready biometric payment system capable of operating securely across diverse real-world environments.

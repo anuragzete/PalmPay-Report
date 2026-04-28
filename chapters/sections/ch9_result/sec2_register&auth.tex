@@ -1,0 +1,21 @@
+\section{User Registration and Authentication}
+
+The PalmPay system provides a user-friendly interface for onboarding and secure authentication. The process begins with the landing interface, which serves as the entry point to the application and allows users to navigate to registration or login functionalities.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{media/ch9/fig_4_landing.jpeg}
+    \caption{Landing Interface of PalmPay}
+\end{screen}
+
+The registration module enables new users to create an account by entering basic details such as name, email, password, and a security PIN. The system validates user input and securely stores credentials using hashing mechanisms, ensuring protection of sensitive information.
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{media/ch9/fig_2_user_registration.jpeg}
+    \caption{User Registration Interface of PalmPay}
+\end{screen}
+
+After successful registration, users can log in using their credentials. The authentication process is secured using JSON Web Tokens (JWT), which are generated upon successful login and used for accessing protected endpoints. This ensures that only authorized users can interact with sensitive functionalities such as biometric enrollment and payment processing.
+
+The registration and authentication workflow demonstrates secure handling of user credentials along with a smooth and intuitive user experience.

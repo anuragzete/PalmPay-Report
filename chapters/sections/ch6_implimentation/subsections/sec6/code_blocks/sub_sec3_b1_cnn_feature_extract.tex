@@ -1,0 +1,23 @@
+\begin{lstlisting}[language=Python, caption=CNN Feature Extraction using MobileNetV2 (biometric/feature\_extractor.py)]
+self.model = models.mobilenet_v2(weights=models.MobileNet_V2_Weights.DEFAULT)
+self.model.classifier = nn.Identity()
+self.model.eval()
+
+self.preprocess = transforms.Compose([
+    transforms.Resize(256),
+    transforms.CenterCrop(224),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=[0.485, 0.456, 0.406],
+                         std=[0.229, 0.224, 0.225]),
+])
+
+def extract_cnn_features(self, image_np):
+    image_pil = Image.fromarray(image_np)
+    input_tensor = self.preprocess(image_pil)
+    input_batch = input_tensor.unsqueeze(0)
+
+    with torch.no_grad():
+        features = self.model(input_batch)
+
+    return features.numpy().flatten().tolist()
+\end{lstlisting}

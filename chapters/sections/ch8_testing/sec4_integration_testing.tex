@@ -1,0 +1,63 @@
+\section{Integration Testing}
+
+Integration testing was conducted to evaluate the interaction between different components of the PalmPay system, including the frontend interface, backend services, biometric processing module, and database. The objective was to ensure seamless communication and correct data flow across the system.
+
+\subsection*{API Integration Testing}
+All backend endpoints were tested using both automated scripts and FastAPI’s Swagger UI. The tests verified request validation, authentication using JWT tokens, and proper response structures for each endpoint.
+
+\subsection*{Frontend–Backend Communication}
+The Electron-React frontend was integrated with the FastAPI backend through RESTful APIs. Axios-based service layers were tested to ensure correct transmission of user data, biometric inputs, and transaction requests.
+
+\subsection*{Biometric Pipeline Integration}
+The biometric module was tested as part of the complete flow, including image capture, hand detection, feature extraction, and matching. The integration ensured that outputs from MediaPipe and the CNN model were correctly processed by the backend.
+
+\subsection*{Database Integration}
+CRUD operations involving users, biometrics, and transactions were tested to ensure consistency and correct linkage between collections. Data persistence and retrieval were validated using MongoDB.
+
+\subsection*{Test Results Summary}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\caption{Integration Testing Results Across System Components}
+\label{tab:integration_testing}
+
+\begin{tabular}{|p{4cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Integration Area} & \textbf{Test Scenario} & \textbf{Expected Outcome} & \textbf{Status} \\
+\hline
+
+API Endpoints &
+Request/Response Handling &
+Valid JSON responses &
+Passed \\
+\hline
+
+Frontend--Backend &
+Data Transmission &
+Successful API communication &
+Passed \\
+\hline
+
+Biometric Pipeline &
+End-to-End Verification &
+Accurate matching results &
+Passed \\
+\hline
+
+Database &
+Data Consistency &
+Correct storage and retrieval &
+Passed \\
+\hline
+
+\end{tabular}
+\end{table}
+
+\begin{screen}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{media/ch8/img_3.jpeg}
+    \caption{Integration Testing Logs Showing API Calls and System Responses}
+\end{screen}
+
+The integration testing phase confirms that all system components work together correctly, ensuring reliable operation of the PalmPay system.
